@@ -1,0 +1,38 @@
+groups:
+  - name: noc_infrastructure_alerts
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Alvo fora do ar: {{ $labels.instance }}"
+          description: "O exporter ou serviço {{ $labels.job }} ({{ $labels.instance }}) parou de responder há mais de 30s."
+
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 80
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Alto consumo de CPU em {{ $labels.instance }}"
+          description: "Uso de CPU acima de 80% no último minuto (valor atual: {{ $value | printf \"%.1f\" }}%)."
+
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Memória RAM crítica em {{ $labels.instance }}"
+          description: "Uso de RAM acima de 85% (valor atual: {{ $value | printf \"%.1f\" }}%)."
+
+      - alert: ExternalServiceDown
+        expr: probe_success == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Falha de disponibilidade externa: {{ $labels.instance }}"
+          description: "O teste {{ $labels.job }} falhou para {{ $labels.instance }} por mais de 30s."

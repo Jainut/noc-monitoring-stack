@@ -1,0 +1,15 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ['alertname', 'instance']
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1h
+  receiver: 'noc-python-webhook'
+
+receivers:
+  - name: 'noc-python-webhook'
+    webhook_configs:
+      - url: 'http://noc-automation:5001/alert'
+        send_resolved: true
