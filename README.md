@@ -61,10 +61,10 @@ docker start noc-node-exporter
 ## Dashboards e Alertas
 
 ### Métricas do Host (Node Exporter - ID 1860)
-![Dashboard Node Exporter](docs/images/node-exporter-dashboard.png)
+![Dashboard Node Exporter](docs/images/nodeexporter-dashboard.png)
 
 ### Disponibilidade Externa HTTP/ICMP (Blackbox Exporter - ID 7587)
 ![Dashboard Blackbox Exporter](docs/images/blackbox-dashboard.png)
 
 ### Alerta Recebido pelo Script de Automação
-![Log Webhook Python](docs/images/webhook-alert-log.png)
+![Log Webhook Python](docs/images/webhookalert-log.png)
